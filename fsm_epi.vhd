@@ -13,9 +13,9 @@ architecture twproc7 of fsm_epi is
     type estados_fsm is (estado_0, estado_1, estado_2, estado_3, estado_4, estado_5, estado_6, estado_7);
     signal EA, PE: estados_fsm;
 
-    signal debug_estado : integer range 0 to 7;  -- <--- AQUI (Sinal espião)
+    signal debug_estado : integer range 0 to 7;  --- Sinal espião
 begin
-    debug_estado <= estados_fsm'pos(EA);         -- <--- AQUI (Converte nome para número)
+    debug_estado <= estados_fsm'pos(EA);         --- Converte nome para número
     -- Processo Sequencial (Clock)
     process(clock, reset_n)
     begin
@@ -126,4 +126,5 @@ begin
                 
         end case;
     end process;
+
 end twproc7;
